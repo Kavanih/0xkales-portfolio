@@ -9,6 +9,7 @@ export type Project = {
   stack: string[]
   url?: string
   note?: string
+  proof?: Array<{ label: string; url: string }>
 }
 
 export const PROJECTS: Project[] = [
@@ -35,6 +36,11 @@ export const PROJECTS: Project[] = [
     pitch: 'A Gno.land wallet you talk to. It test runs every transaction, then tells you in plain words what leaves and what comes back.',
     points: ['Browser extension and web app', 'AI spending with a cap and end date the network enforces', 'Zetora Guard contract live on mainnet'],
     stack: ['TypeScript', 'React', 'Gno', 'LLM tool calling'], url: 'https://zetawallet.vercel.app',
+    proof: [
+      { label: 'AI sell trade', url: 'https://gnoscan.io/transactions/details?txhash=dJfJZhbmXeUXs2U1gSqM4XvkJsxDNtUuJVV1kKxK3h0%3D&chainId=gnoland-1' },
+      { label: 'AI buy trade', url: 'https://gnoscan.io/transactions/details?txhash=oFbKfncHC9feg3KU5FFORqAh7PdtFDNUySEkMnt0tpg%3D&chainId=gnoland-1' },
+      { label: 'Guard contract', url: 'https://gno.land/r/g17ua6tue6kglxxj95f3asrpm4e2ytwgq4f977xq/zetora/guard' },
+    ],
   },
   {
     slug: 'edgier', title: 'Edgier', genre: 'On chain insurance', role: 'Protocol engineer, Osin Labs', year: '2026',

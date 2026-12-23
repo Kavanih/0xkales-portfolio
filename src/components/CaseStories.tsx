@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import DitherVideo from './DitherVideo'
+import ProofLinks from './ProofLinks'
 import { CASES } from '../data/cases'
 import { PROJECTS, poster, reel } from '../data/projects'
 
@@ -50,6 +51,7 @@ export default function CaseStories() {
                     <div key={k} className="border-l-[3px] border-white pl-4"><dt className="text-sm text-mute">{k}</dt><dd>{v}</dd></div>
                   ))}
                 </dl>
+                <ProofLinks slug={c.slug} />
                 <Link to={`/projects?game=${c.slug}`} className="btn mt-7 self-start">SEE DETAILS</Link>
               </article>
             ))}

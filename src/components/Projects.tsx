@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import DitherVideo from './DitherVideo'
+import ProofLinks from './ProofLinks'
 import { MORE, PROJECTS, poster, reel } from '../data/projects'
 import { beep } from '../lib/arcade'
 
@@ -77,6 +78,7 @@ export default function Projects() {
               {p.url
                 ? <a className="btn btn-fill mt-7" href={p.url} target="_blank" rel="noopener noreferrer" onClick={() => beep(880)}>OPEN LIVE SITE</a>
                 : null}
+              <ProofLinks slug={p.slug} />
               {p.note && <p className="mt-6 text-[15px] text-mute">{p.note}</p>}
             </motion.article>
           </AnimatePresence>

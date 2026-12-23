@@ -146,7 +146,11 @@ export function startCabinet(canvas: HTMLCanvasElement, onReel: (index: number) 
   resize()
 
   let raf = 0, visible = true
-  const eye = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
+  const eye = new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting
+    // The screen stops playing and downloading reels once it scrolls away.
+    if (!visible) video.pause(); else if (!calm) video.play().catch(() => {})
+  })
   eye.observe(canvas)
   const clock = new THREE.Clock()
   let rx = -0.42, ry = 0
