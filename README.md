@@ -1,4 +1,4 @@
-# 0xKales portfolio
+# Kales portfolio
 
 A black and white arcade. The site is strictly 1 bit, and the only colour comes from the project footage.
 
@@ -24,7 +24,7 @@ No environment variables are needed.
 | Colours and fonts | `src/styles/tokens.css` |
 | Preview videos and posters | `public/reels/<slug>.mp4` and `<slug>.jpg` |
 
-To add a project, add an entry to `projects.ts` and put a silent 800x500 MP4 and a 640x400 JPG with the same slug in `public/reels`.
+To add a project, add an entry to `projects.ts` and put a silent 1280x800 MP4 and a 640x400 JPG with the same slug in `public/reels`.
 
 ## Good to know
 

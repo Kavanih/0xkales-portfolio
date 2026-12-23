@@ -41,13 +41,13 @@ export default function Projects() {
 
   return (
     <section className="page">
-      <div className="wrap">
+      <div className="wrap wrap-wide">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h1 className="title">Pick a project</h1>
           <p className="label text-mute"><span className="hidden lg:inline">ARROW KEYS TO BROWSE, C FOR BLACK AND WHITE</span><span className="lg:hidden">TAP A PROJECT BELOW</span></p>
         </div>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] lg:gap-10">
           <div className="min-w-0">
             <div className="frame" onPointerEnter={e => e.pointerType === 'mouse' && setHover(true)} onPointerLeave={() => setHover(false)}>
               <div className="inner relative">

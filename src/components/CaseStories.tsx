@@ -28,9 +28,9 @@ export default function CaseStories() {
   )
   return (
     <section className="border-t-[3px] border-white py-20 lg:pb-0">
-      <div className="wrap">
+      <div className="wrap wrap-wide">
         <h2 className="title max-w-[20ch]">Proof, not promises</h2>
-        <div className="lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
           <div className="hidden lg:block">
             <div className="sticky top-16 flex h-[calc(100svh-64px)] flex-col justify-center">
               {screen(CASES[active].slug)}

@@ -28,7 +28,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   return (
     <div className="fixed inset-0 z-40 grid place-items-center bg-black px-6" role="status" aria-label="Loading">
       <div className="w-full max-w-sm">
-        <p className="display text-center text-[clamp(24px,8vw,40px)]">0xKALES</p>
+        <p className="display text-center text-[clamp(24px,8vw,40px)]">KALES</p>
         <div className="label mt-12 space-y-3">
           <p className="flex justify-between"><span>DISPLAY</span><span>{count > 0 ? 'OK' : '...'}</span></p>
           <p className="flex justify-between"><span>PROJECT REELS</span><span>{Math.max(0, count - 1)}/{PROJECTS.length}</span></p>

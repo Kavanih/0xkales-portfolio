@@ -25,7 +25,7 @@ function marquee() {
   g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 112)
   g.fillStyle = '#000'; g.font = '58px "Press Start 2P"'
   g.textAlign = 'center'; g.textBaseline = 'middle'
-  g.fillText('0xKALES', 256, 62)
+  g.fillText('KALES', 256, 62)
   return new THREE.CanvasTexture(c)
 }
 

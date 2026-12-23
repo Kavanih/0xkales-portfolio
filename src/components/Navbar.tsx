@@ -10,8 +10,8 @@ export default function Navbar() {
   const style = ({ isActive }: { isActive: boolean }) => `label invert-hover flex min-h-[44px] items-center px-3 ${isActive ? 'bg-white text-black' : ''}`
   return (
     <header className="fixed inset-x-0 top-0 z-30 border-b-[3px] border-white bg-black">
-      <div className="wrap flex h-16 items-center justify-between gap-4">
-        <NavLink to="/" className="display flex min-h-[44px] items-center text-sm" onClick={() => setOpen(false)}>0xKALES</NavLink>
+      <div className="wrap wrap-wide flex h-16 items-center justify-between gap-4">
+        <NavLink to="/" className="display flex min-h-[44px] items-center text-sm" onClick={() => setOpen(false)}>KALES</NavLink>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {links.map(l => <NavLink key={l.path} to={l.path} className={style}>{l.label}</NavLink>)}
         </nav>
