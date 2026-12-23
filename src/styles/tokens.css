@@ -1,0 +1,18 @@
+/*
+  Black and white arcade.
+  Base is a 1 bit cabinet screen: near black glass and warm phosphor white (about 18:1 contrast).
+  There is no accent colour on purpose. The only colour on the site comes from the project footage.
+  Display face: Press Start 2P, for titles, labels and numbers. Body face: IBM Plex Mono.
+  Radius is always 0. Spacing follows an 8px grid.
+*/
+:root {
+  --black: #050505;
+  --panel: #0e0e0e;
+  --line: #3a3a3a;
+  --mute: #a3a39e;
+  --white: #f4f4ef;
+  --paper-mute: #55554f;
+  --display: 'Press Start 2P', 'Courier New', monospace;
+  --body: 'IBM Plex Mono', ui-monospace, monospace;
+  --bezel: 4px;
+}

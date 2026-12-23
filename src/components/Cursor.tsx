@@ -1,95 +1,28 @@
 import { useEffect, useRef } from 'react'
+import { reducedMotion } from '../lib/arcade'
 
+/** A square that trails the pointer and grows over anything clickable. The real pointer stays visible. */
 export default function Cursor() {
-  const dotRef = useRef<HTMLDivElement>(null)
-  const ringRef = useRef<HTMLDivElement>(null)
-
+  const ring = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const dot = dotRef.current
-    const ring = ringRef.current
-    if (!dot || !ring) return
-
-    let mouseX = 0, mouseY = 0
-    let ringX = 0, ringY = 0
-    let raf: number
-    let isHovering = false
-
-    const onMove = (e: MouseEvent) => {
-      mouseX = e.clientX
-      mouseY = e.clientY
-      dot.style.transform = `translate(${mouseX - 3}px, ${mouseY - 3}px)`
+    if (!matchMedia('(pointer: fine)').matches || reducedMotion()) return
+    const el = ring.current!
+    let x = -99, y = -99, tx = -99, ty = -99, size = 26, goal = 26, raf = 0
+    const move = (e: PointerEvent) => {
+      tx = e.clientX; ty = e.clientY
+      goal = (e.target as Element).closest?.('a, button, input, textarea') ? 46 : 26
     }
-
+    const down = () => { size = 70 }
     const loop = () => {
-      ringX += (mouseX - ringX) * 0.1
-      ringY += (mouseY - ringY) * 0.1
-      ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`
       raf = requestAnimationFrame(loop)
+      x += (tx - x) * 0.2; y += (ty - y) * 0.2; size += (goal - size) * 0.2
+      el.style.transform = `translate(${Math.round(x - size / 2)}px, ${Math.round(y - size / 2)}px)`
+      el.style.width = el.style.height = `${Math.round(size)}px`
     }
-
-    const onEnter = (e: Event) => {
-      const target = e.currentTarget as HTMLElement
-      isHovering = true
-      const isBtn = target.tagName === 'BUTTON' || target.tagName === 'A'
-      ring.style.width = isBtn ? '48px' : '40px'
-      ring.style.height = isBtn ? '48px' : '40px'
-      ring.style.borderColor = isBtn ? '#8b5cf6' : '#06ffd4'
-      ring.style.background = isBtn ? 'rgba(139,92,246,0.08)' : 'rgba(6,255,212,0.05)'
-      dot.style.opacity = '0'
-    }
-
-    const onLeave = () => {
-      isHovering = false
-      ring.style.width = '36px'
-      ring.style.height = '36px'
-      ring.style.borderColor = 'rgba(0,212,255,0.5)'
-      ring.style.background = 'transparent'
-      dot.style.opacity = '1'
-    }
-
-    document.addEventListener('mousemove', onMove, { passive: true })
-    raf = requestAnimationFrame(loop)
-
-    const attach = () => {
-      document.querySelectorAll('a, button, [data-hover]').forEach(el => {
-        el.addEventListener('mouseenter', onEnter)
-        el.addEventListener('mouseleave', onLeave)
-      })
-    }
-    attach()
-    const observer = new MutationObserver(attach)
-    observer.observe(document.body, { childList: true, subtree: true })
-
-    return () => {
-      document.removeEventListener('mousemove', onMove)
-      cancelAnimationFrame(raf)
-      observer.disconnect()
-    }
+    addEventListener('pointermove', move, { passive: true })
+    addEventListener('pointerdown', down)
+    loop()
+    return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerdown', down) }
   }, [])
-
-  return (
-    <>
-      <div
-        ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full"
-        style={{
-          width: '6px',
-          height: '6px',
-          background: '#00d4ff',
-          boxShadow: '0 0 8px #00d4ff, 0 0 16px #00d4ff60',
-          transition: 'opacity 0.2s',
-        }}
-      />
-      <div
-        ref={ringRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full"
-        style={{
-          width: '36px',
-          height: '36px',
-          border: '1px solid rgba(0,212,255,0.5)',
-          transition: 'width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease',
-        }}
-      />
-    </>
-  )
+  return <div ref={ring} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[70] border-[3px] border-[#f4f4ef] mix-blend-difference" style={{ transform: 'translate(-99px,-99px)' }} />
 }
